@@ -2,6 +2,10 @@
 
 The bridge is independent of ABSS. Keep your current paid subscription. It validates copies of your deliberately exported accounting reports against independent source controls, serves dated snapshot queries to a trusted **local stdio MCP client**, and prepares local review packets. **Nothing connects to ABSS itself, its company file, LHDN, the Record button or live accounts.** No actual import writer, production posting, or remote/mobile ChatGPT connector is included.
 
+## License
+
+The original project software and associated documentation are released under the [MIT License](LICENSE). Keep the license and copyright notice with copies or substantial portions of the software, including redistributed source or pilot ZIPs. [NOTICE.md](NOTICE.md) describes independent-project status, vendor names and separately licensed third-party verification dependencies. This license does not confer rights in ABSS/MYOB trademarks or proprietary vendor materials and does not imply vendor affiliation or certification.
+
 ## Start in five minutes
 
 1. Extract the whole ZIP into a trusted, physically local folder. Open **START-HERE.html** for the short illustrated workflow. An approved Windows Python 3.11+ installation is required; Python 3.12 was verified on Linux. No pip installations, admin rights, driver, subscription change, or internet access is required by the program. If Python or files are missing, the launcher explains how to proceed.
