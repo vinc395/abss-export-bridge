@@ -1,0 +1,6 @@
+# Example files are checked by SHA-256, so Git must never convert their line endings.
+* text=auto
+examples/** -text
+evidence/** -text
+*.cmd text eol=crlf
+*.png binary

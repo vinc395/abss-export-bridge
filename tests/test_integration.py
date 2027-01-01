@@ -30,8 +30,10 @@ class EndToEnd(unittest.TestCase):
    server=StdioServerParameters(command=sys.executable,args=['-I',str(HERE/'bridge.py'),'--workspace',str(self.w.root),'serve'])
    async with stdio_client(server) as streams:
     async with ClientSession(*streams) as c:
-     h=await c.initialize();self.assertEqual(h.protocolVersion,'2025-06-18');tools=await c.list_tools();self.assertEqual(len(tools.tools),5)
+     # MCP SDK 2 renamed these attributes to snake_case.
+     pick=lambda o,new,old:getattr(o,new) if hasattr(o,new) else getattr(o,old)
+     h=await c.initialize();self.assertEqual(pick(h,'protocol_version','protocolVersion'),'2025-06-18');tools=await c.list_tools();self.assertEqual(len(tools.tools),5)
      for t,a,key,v in [('get_customer_balance',{'customer_id':'ACME'},'balance','140.00'),('get_overdue_invoices',{},'overdue_total','60.00'),('get_profit_and_loss',{},'net_profit','95.25'),('preview_draft',{'draft':json_read(read(self.w.inp('sale.json')))},'total','90.00'),('get_status',{},'mode','export-only; no ABSS connection or posting')]:
-      x=await c.call_tool(t,a);self.assertFalse(x.isError);self.assertEqual(json.loads(x.content[0].text)[key],v)
-     x=await c.call_tool('get_customer_balance',{'customer_id':'MISSING'});self.assertTrue(x.isError)
+      x=await c.call_tool(t,a);self.assertFalse(pick(x,'is_error','isError'));self.assertEqual(json.loads(x.content[0].text)[key],v)
+     x=await c.call_tool('get_customer_balance',{'customer_id':'MISSING'});self.assertTrue(pick(x,'is_error','isError'))
   asyncio.run(check())

@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 echo.
-echo ABSS Export Bridge 0.2
+echo ABSS Export Bridge 0.3
 echo.
 echo [D] Open the safe fictional demo (recommended first)
 echo [W] Open a private export workspace (only if ready)

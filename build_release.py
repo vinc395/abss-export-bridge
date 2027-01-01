@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import argparse, hashlib
 root=Path(__file__).resolve().parent
-single=['bridge.py','build_release.py','make_examples.py','DEMO.cmd','START.cmd','WORKSPACE.cmd','LAUNCH.cmd','DESIGN.md','README.md','START-HERE.html']
+single=['bridge.py','build_release.py','make_examples.py','DEMO.cmd','START.cmd','WORKSPACE.cmd','LAUNCH.cmd','ABSS-IMPORT.cmd','DESIGN.md','README.md','START-HERE.html']
 patterns=['bridge/*.py','bridge/ui/*.html','bridge/ui/*.css','bridge/ui/*.js','tests/*.py','windows/*.ps1','examples/*.csv','examples/*.tsv','examples/*.json','examples/*.txt','evidence/*.md','evidence/*.txt','evidence/demo/*.tsv','evidence/demo/*.json']
 def build(out):
     source=[root/n for n in single]
@@ -17,7 +17,7 @@ def build(out):
     out.parent.mkdir(exist_ok=True,parents=True)
     with ZipFile(out,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         for name,b in sorted(data.items()):
-            info=ZipInfo('ABSS-Export-Bridge-0.2/'+name,(2026,1,1,0,0,0))
+            info=ZipInfo('ABSS-Export-Bridge-0.3/'+name,(2026,1,1,0,0,0))
             info.create_system=3;info.external_attr=0o100644<<16;info.compress_type=ZIP_DEFLATED
             z.writestr(info,b,compresslevel=9)
     return hashlib.sha256(out.read_bytes()).hexdigest()

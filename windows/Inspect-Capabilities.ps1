@@ -24,18 +24,16 @@ if ($root.Current.ProcessId -ne $TargetProcessId){throw "Window PID changed."}
 $walker=[System.Windows.Automation.TreeWalker]::ControlViewWalker
 $stack=New-Object 'System.Collections.Generic.Stack[System.Object]'
 $stack.Push($root)
-$types=@{}; $count=0; $legacy=0; $timer=[Diagnostics.Stopwatch]::StartNew()
+$types=@{}; $count=0; $timer=[Diagnostics.Stopwatch]::StartNew()
 while ($stack.Count -gt 0 -and $count -lt 256 -and $timer.ElapsedMilliseconds -lt 5000) {
     $node=$stack.Pop()
     if ($node.Current.ProcessId -ne $TargetProcessId) {continue}
     $count++;$key=$node.Current.ControlType.ProgrammaticName
     $types[$key]=1+[int]$types[$key]
-    $pattern=$null
-    if ($node.TryGetCurrentPattern([System.Windows.Automation.LegacyIAccessiblePattern]::Pattern,[ref]$pattern)) {$legacy++}
     $child=$walker.GetFirstChild($node)
     while ($null -ne $child -and ($stack.Count+$count) -lt 256 -and $timer.ElapsedMilliseconds -lt 5000) {
         if ($child.Current.ProcessId -eq $TargetProcessId){$stack.Push($child)}
         $child=$walker.GetNextSibling($child)
     }
 }
-[pscustomobject]@{mode="read-only UIA sample";product=$version.ProductName;build=$version.FileVersion;sampled=$count;types=$types;legacyPatternCount=$legacy;note="No names, values, text, handles, database reads or actions recorded. Counts do not prove workflow support."} | ConvertTo-Json -Depth 4
+[pscustomobject]@{mode="read-only UIA sample";product=$version.ProductName;build=$version.FileVersion;sampled=$count;types=$types;note="No names, values, text, handles, database reads or actions recorded. Counts do not prove workflow support."} | ConvertTo-Json -Depth 4

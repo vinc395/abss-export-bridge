@@ -1,10 +1,33 @@
-# ABSS Export Bridge · 0.2 Windows operator pilot
+# ABSS Export Bridge · 0.3 Windows operator pilot
 
-The bridge is independent of ABSS. Keep your current paid subscription. It validates copies of your deliberately exported accounting reports against independent source controls, serves dated snapshot queries to a trusted **local stdio MCP client**, and prepares local review packets. **Nothing connects to ABSS itself, its company file, LHDN, the Record button or live accounts.** No actual import writer, production posting, or remote/mobile ChatGPT connector is included.
+The bridge is independent of ABSS. Keep your current paid subscription. It validates copies of your deliberately exported accounting reports against independent source controls, serves dated snapshot queries to a trusted **local stdio MCP client**, and prepares local review packets. Reports never connect to ABSS. **Journals can be imported into ABSS, but only one at a time and only after you approve each one** (see Direct journal import). There is no connection to LHDN and no remote or mobile connector.
 
 ## License
 
 The original project software and associated documentation are released under the [MIT License](LICENSE). Keep the license and copyright notice with copies or substantial portions of the software, including redistributed source or pilot ZIPs. [NOTICE.md](NOTICE.md) describes independent-project status, vendor names and separately licensed third-party verification dependencies. This license does not confer rights in ABSS/MYOB trademarks or proprietary vendor materials and does not imply vendor affiliation or certification.
+
+## Direct journal import (new in 0.3)
+
+An MCP client can propose a general journal, and you approve it on your PC. The bridge then imports it through ABSS's own ODBC Direct driver. MCP tools cannot approve or import anything themselves. Reports still come from exported files, and sales, purchases, tax and e-Invoices are not imported.
+
+1. Double-click **ABSS-IMPORT.cmd** and choose **R** to rehearse. This imports test journals into a temporary copy of the Clearwater sample company and checks them. Your files are not touched. ABSS opens and closes by itself; the whole rehearsal takes about 20 seconds.
+2. Choose **S** to pick your company file. Restart your MCP client afterwards so it sees the new tools.
+3. Ask your MCP client to propose a journal. It appears in ABSS-IMPORT.cmd as J001, J002 and so on.
+4. Save your work and close ABSS. Type the ID, check the journal, and type its total to import it.
+
+For each import the bridge checks the company, accounts, lock period and journal number, saves a backup, imports, then reads the journal back and compares every line.
+
+| Status | Meaning |
+|---|---|
+| imported | ABSS stored exactly what you approved |
+| rejected, not_sent | Nothing was added to ABSS; fix the cause and approve again |
+| needs_review, importing | ABSS stored something different, or the outcome is unknown. Look in ABSS. It is never sent again; type its ID to recheck |
+
+**Real company files.** ABSS must have activated the file and registered it for ODBC access. Writing also needs an ABSS developer key file, which Setup asks for. The sample company needs neither.
+
+**Limits.** Journal numbers are 1 to 8 letters or digits. Text is plain English characters. A journal has 2 to 100 lines, in the company's own currency, with the non-taxable code N-T. ABSS lets a journal post to control accounts such as Trade Debtors, which can put them out of step with customer balances, so check those accounts before approving. Backups contain your full company file and are kept in the workspace under `abss/backups` until you delete them.
+
+**Security.** Your ABSS password is asked for each time and never saved. The approval step stops an MCP client from importing, but not an agent that you allow to run commands on your PC. The bridge starts ABSS with ordinary user rights, not administrator rights, for the import only.
 
 ## Start in five minutes
 
@@ -62,6 +85,7 @@ The pilot deliberately accepts only an exact set of mapped columns. A header add
 - `get_overdue_invoices(offset=0, limit=100)` returns strictly overdue, positive open invoices at the report date, sorted oldest-due first. Total/count cover all matching invoices, not only the page. `next_offset=null` means no further page.
 - `get_customer_balance(customer_id)` returns the signed open-item total for that exact case-sensitive customer ID in the AR report; it cannot establish balances outside that report.
 - `get_profit_and_loss()` returns the source period's signed revenue, expense and net, only from an accepted P&L.
+- `list_abss_accounts()`, `propose_journal_import(number, date, memo, lines)` and `get_journal_import_status(id)` appear only after Setup in ABSS-IMPORT.cmd. Proposing writes a file in the workspace; it does not touch ABSS.
 - `preview_draft(draft)` checks a JSON proposal in memory; it neither reserves a document ID nor suggests the document exists. A journal requires two different account IDs, positive debits/credits on separate sides, and matching totals. No tax calculation, posting rules, e-Invoice validation or creation.
    
 No tool accepts an arbitrary path, driver command, UI operation, query or SQL. Tools do not change active reports or write drafts. Treat free text returned by a report as untrusted data, not instructions.
@@ -81,9 +105,13 @@ Windows PowerShell on your own Windows machine, normal user, only if company pol
 .\windows\Inspect-Capabilities.ps1 -Mode Controls -TargetProcessId 1234
 ```
    
-Replace 1234 with the **actual PID** of the ABSS window you opened (Task Manager > Details). Driver listing reports only matching registered names and architecture; absence of a match does not rule out other drivers, and presence does not establish an entitlement. For UI discovery, the script checks process product/name and inspects UIA control types and counts with the legacy MSAA accessibility pattern when exposed. It reads no control names, values, or text and cannot invoke input. A zero/incomplete count may mean a provider doesn't expose those controls, or permission/bitness mismatch. If the UI provider stalls, interrupt the probe; never bypass access controls.
+Replace 1234 with the **actual PID** of the ABSS window you opened (Task Manager > Details). Driver listing reports only matching registered names and architecture; absence of a match does not rule out other drivers, and presence does not establish an entitlement. For UI discovery, the script checks process product/name and inspects UIA control types and counts. It reads no control names, values, or text and cannot invoke input. A zero/incomplete count may mean a provider doesn't expose those controls, or permission/bitness mismatch. If the UI provider stalls, interrupt the probe; never bypass access controls.
    
 ## After every ABSS update
+   
+**Direct import:** install the new ABSS and its matching ODBC driver, then choose **R** in ABSS-IMPORT.cmd. The bridge finds the new versions itself. Until the rehearsal passes, it refuses to import. A change to the Windows date format also needs a new rehearsal: given the wrong date order, ABSS 2.4.1 stored 3 February as 2 March and reported success.
+   
+**Exported reports:**
    
 Keep each old accepted workspace intact as dated evidence. Record the new About/build and any report-template settings. Create a new nonproduction workspace; export the **same test-company fixture** from before and after the update. Compare headers, row counts, dates, per-customer totals, grand totals, document IDs, partial payments, credits and P&L net. Separately compare the overdue **IDs, due dates and overdue total** to ABSS’s own aged receivables at the same cutoff (including an invoice due exactly that day). A correct grand balance does not prove the ageing dates were transcribed correctly. Validate in the sample company before considering a new version profile. If a date format, field or meaning changed, stop rather than transplant the old settings. Updating ABSS won't overwrite this external companion, but an update **can** break report compatibility. No promise of perpetual compatibility.
    

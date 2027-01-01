@@ -70,7 +70,7 @@ class Operator:
             active[k]=p
             if k=="ar":a=age(d,limit=1);counts.update(overdue=a["overdue_total"],overdue_count=a["count"],customer_count=len(d["controls"]["customer_totals"]),ar_total=fmt(money(d["controls"]["grand_total"])))
             elif k=="pnl":counts.update(net_profit=pnl(d)["net_profit"])
-        return {"demo":self.demo_mode,"workspace":str(w.root),"reports":active,"files":safe_list(w,self.demo_mode),"summary":counts,"version":"0.2.0"}
+        return {"demo":self.demo_mode,"workspace":str(w.root),"reports":active,"files":safe_list(w,self.demo_mode),"summary":counts,"version":"0.3.0"}
     def ensure_real(self):
         need(not self.demo_mode,"The demo is a fixed fictional workspace. Open the separate real workspace for your own exports.")
     def call(self,action,payload):
