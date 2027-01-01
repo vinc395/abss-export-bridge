@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "pnl",
+  "source": "pnl.txt",
+  "source_sha256": "6da77be0e67902c825032d6eacd0a458dfe7685da6d37f20dfc0ae93f2cd53e1",
+  "format": "tab",
+  "meta": {
+    "company_key": "DEMO",
+    "company_name": "Example Fabrication (fictional)",
+    "edition": "ABSS Accounting Connect MY (illustrative)",
+    "build": "DEMO-2.4.1",
+    "currency": "MYR",
+    "as_of": "2026-09-30",
+    "exported_at": "2026-10-01T09:30:00+08:00",
+    "synthetic": true
+  },
+  "columns": {
+    "account_id": "Code",
+    "account_name": "Account",
+    "section": "Section",
+    "amount": "MYR"
+  },
+  "controls": {
+    "rows": 3,
+    "period_start": "2026-09-01",
+    "revenue": "150.50",
+    "expense": "55.25",
+    "net_profit": "95.25"
+  }
+}

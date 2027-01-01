@@ -1,0 +1,8 @@
+test_demo_flow_desktop_mobile (__main__.Browser.test_demo_flow_desktop_mobile) ... ok
+test_real_onboarding_validation_recovery (__main__.Browser.test_real_onboarding_validation_recovery) ... ok
+test_two_tabs_and_draft_race (__main__.Browser.test_two_tabs_and_draft_race) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.405s
+
+OK

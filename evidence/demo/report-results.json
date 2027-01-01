@@ -1,0 +1,70 @@
+{
+  "balance": {
+    "balance": "140.00",
+    "basis": "signed open invoices and credits, including current items",
+    "customer_id": "ACME",
+    "snapshot": {
+      "as_of": "2026-09-30",
+      "build": "DEMO-2.4.1",
+      "company_key": "DEMO",
+      "company_name": "Example Fabrication (fictional)",
+      "control_sha256": "e8c378b488fe244f26d2588fe6e5325b18953fc6895f79a987f6399c8d83516d",
+      "currency": "MYR",
+      "data_mode": "reconciled export snapshot, not live",
+      "edition": "ABSS Accounting Connect MY (illustrative)",
+      "exported_at": "2026-10-01T09:30:00+08:00",
+      "source_sha256": "bd3efa9e41a06f456254fe194d9ceec7c45e8f8ea856f33f64f2600c141e5fbf",
+      "synthetic": true
+    }
+  },
+  "overdue": {
+    "count": 1,
+    "items": [
+      {
+        "applied": "40.00",
+        "customer_id": "ACME",
+        "days_overdue": 10,
+        "document_id": "S-100",
+        "due": "2026-09-20",
+        "gross": "100.00",
+        "issued": "2026-09-01",
+        "open": "60.00",
+        "type": "invoice"
+      }
+    ],
+    "next_offset": null,
+    "overdue_total": "60.00",
+    "snapshot": {
+      "as_of": "2026-09-30",
+      "build": "DEMO-2.4.1",
+      "company_key": "DEMO",
+      "company_name": "Example Fabrication (fictional)",
+      "control_sha256": "e8c378b488fe244f26d2588fe6e5325b18953fc6895f79a987f6399c8d83516d",
+      "currency": "MYR",
+      "data_mode": "reconciled export snapshot, not live",
+      "edition": "ABSS Accounting Connect MY (illustrative)",
+      "exported_at": "2026-10-01T09:30:00+08:00",
+      "source_sha256": "bd3efa9e41a06f456254fe194d9ceec7c45e8f8ea856f33f64f2600c141e5fbf",
+      "synthetic": true
+    }
+  },
+  "pnl": {
+    "expense": "55.25",
+    "net_profit": "95.25",
+    "period_start": "2026-09-01",
+    "revenue": "150.50",
+    "snapshot": {
+      "as_of": "2026-09-30",
+      "build": "DEMO-2.4.1",
+      "company_key": "DEMO",
+      "company_name": "Example Fabrication (fictional)",
+      "control_sha256": "d5106bf2cb42fe4acafcd8a90ae078c66a07ebcffa0b2cfad74c104a1feda2ca",
+      "currency": "MYR",
+      "data_mode": "reconciled export snapshot, not live",
+      "edition": "ABSS Accounting Connect MY (illustrative)",
+      "exported_at": "2026-10-01T09:30:00+08:00",
+      "source_sha256": "6da77be0e67902c825032d6eacd0a458dfe7685da6d37f20dfc0ae93f2cd53e1",
+      "synthetic": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+Customer Code,Reference,Kind,Document Date,Due Date,Original MYR,Applied MYR,Open MYR
+ACME,S-100,invoice,2026-09-01,2026-09-20,100,40,60
+ACME,S-101,invoice,2026-09-10,2026-09-30,30,0,30
+ACME,S-102,invoice,2026-09-20,2026-10-20,70,0,70
+ACME,CN-9,credit,2026-09-22,,-25,-5,-20
+BRAVO,S-200,invoice,2026-09-01,2026-09-10,45,45,0

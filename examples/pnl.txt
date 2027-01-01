@@ -1,0 +1,4 @@
+Code	Account	Section	MYR
+4100	Consulting income	revenue	150.50
+5100	Materials	expense	60.25
+5105	Supplier rebate	expense	-5.00

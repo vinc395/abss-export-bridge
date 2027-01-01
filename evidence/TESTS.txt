@@ -1,0 +1,51 @@
+test_all_review_kinds (test_adversarial.Edge.test_all_review_kinds) ... ok
+test_bad_protocol (test_adversarial.Edge.test_bad_protocol) ... ok
+test_date_sign_precision (test_adversarial.Edge.test_date_sign_precision) ... ok
+test_demo_file_fixed_fixtures_only (test_adversarial.Edge.test_demo_file_fixed_fixtures_only) ... ok
+test_demo_no_overwrite (test_adversarial.Edge.test_demo_no_overwrite) ... ok
+test_duplicate_doc (test_adversarial.Edge.test_duplicate_doc) ... ok
+test_duplicate_json (test_adversarial.Edge.test_duplicate_json) ... ok
+test_empty_controls (test_adversarial.Edge.test_empty_controls) ... ok
+test_existing_invoice (test_adversarial.Edge.test_existing_invoice) ... ok
+test_fixed_demo_files (test_adversarial.Edge.test_fixed_demo_files) ... ok
+test_format_timestamps (test_adversarial.Edge.test_format_timestamps) ... ok
+test_header_drift (test_adversarial.Edge.test_header_drift) ... ok
+test_no_new_review_after_failed_write (test_adversarial.Edge.test_no_new_review_after_failed_write) ... ok
+test_no_protocol_before_init (test_adversarial.Edge.test_no_protocol_before_init) ... ok
+test_no_unknown_customer_zero (test_adversarial.Edge.test_no_unknown_customer_zero) ... ok
+test_real_requires_evidence (test_adversarial.Edge.test_real_requires_evidence) ... ok
+test_recover_from_invalid_protocol_value (test_adversarial.Edge.test_recover_from_invalid_protocol_value) ... ok
+test_snapshots_immutable (test_adversarial.Edge.test_snapshots_immutable) ... ok
+test_stale (test_adversarial.Edge.test_stale) ... ok
+test_symlink (test_adversarial.Edge.test_symlink) ... ok
+test_template_stops_on_drift (test_adversarial.Edge.test_template_stops_on_drift) ... ok
+test_wrong_company_build (test_adversarial.Edge.test_wrong_company_build) ... ok
+test_xlsx_normalize (test_adversarial.Edge.test_xlsx_normalize) ... ok
+test_xlsx_numeric_id_and_numeric_amount (test_adversarial.Edge.test_xlsx_numeric_id_and_numeric_amount) ... ok
+test_xlsx_unsafe (test_adversarial.Edge.test_xlsx_unsafe) ... ok
+test_age (test_core.Pilot.test_age) ... ok
+test_drafts (test_core.Pilot.test_drafts) ... ok
+test_fresh_is_absent (test_core.Pilot.test_fresh_is_absent) ... ok
+test_money_precision (test_core.Pilot.test_money_precision) ... ok
+test_path_block (test_core.Pilot.test_path_block) ... ok
+test_pnl (test_core.Pilot.test_pnl) ... ok
+test_snapshot_tamper (test_core.Pilot.test_snapshot_tamper) ... ok
+test_tamper_input (test_core.Pilot.test_tamper_input) ... ok
+test_unbalanced (test_core.Pilot.test_unbalanced) ... ok
+test_concurrent_duplicate_review_is_single (test_gui.GUI.test_concurrent_duplicate_review_is_single) ... ok
+test_demo_and_quit (test_gui.GUI.test_demo_and_quit) ... ok
+test_demo_cannot_reopen_real_and_custom_is_hidden (test_gui.GUI.test_demo_cannot_reopen_real_and_custom_is_hidden) ... ok
+test_preview_hash_and_manual_demo_mutation (test_gui.GUI.test_preview_hash_and_manual_demo_mutation) ... ok
+test_protocol_isolation (test_gui.GUI.test_protocol_isolation) ... ok
+test_real_mode_profile_binding (test_gui.GUI.test_real_mode_profile_binding) ... ok
+test_second_launch_same_demo_separate_token (test_gui.GUI.test_second_launch_same_demo_separate_token) ... ok
+test_cli_config_and_menu (test_integration.EndToEnd.test_cli_config_and_menu) ... ok
+test_cli_no_live_data (test_integration.EndToEnd.test_cli_no_live_data) ... ok
+test_official_python_mcp_client (test_integration.EndToEnd.test_official_python_mcp_client) ... ok
+test_stdio_raw (test_integration.EndToEnd.test_stdio_raw) ... ok
+test_wizard (test_integration.EndToEnd.test_wizard) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 2.697s
+
+OK

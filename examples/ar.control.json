@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "ar",
+  "source": "ar.csv",
+  "source_sha256": "bd3efa9e41a06f456254fe194d9ceec7c45e8f8ea856f33f64f2600c141e5fbf",
+  "format": "comma",
+  "meta": {
+    "company_key": "DEMO",
+    "company_name": "Example Fabrication (fictional)",
+    "edition": "ABSS Accounting Connect MY (illustrative)",
+    "build": "DEMO-2.4.1",
+    "currency": "MYR",
+    "as_of": "2026-09-30",
+    "exported_at": "2026-10-01T09:30:00+08:00",
+    "synthetic": true
+  },
+  "columns": {
+    "customer_id": "Customer Code",
+    "document_id": "Reference",
+    "type": "Kind",
+    "issued": "Document Date",
+    "due": "Due Date",
+    "gross": "Original MYR",
+    "applied": "Applied MYR",
+    "open": "Open MYR"
+  },
+  "controls": {
+    "rows": 5,
+    "grand_total": "140.00",
+    "customer_totals": {
+      "ACME": "140.00",
+      "BRAVO": "0.00"
+    }
+  }
+}

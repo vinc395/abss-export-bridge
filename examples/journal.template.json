@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "edition": "ABSS Accounting Connect MY (illustrative)",
+  "build": "DEMO-2.4.1",
+  "kind": "journal",
+  "header_file": "journal.header.txt",
+  "header_sha256": "20d75daf38ff3549b48ec4ec11e08441949bb1662b19005835611c158768c5db",
+  "format": "tab",
+  "columns": {
+    "document_id": "Reference",
+    "date": "Date",
+    "account_id": "Account",
+    "description": "Memo",
+    "debit": "Debit",
+    "credit": "Credit"
+  },
+  "verification": "synthetic_demo",
+  "evidence": "Invented demonstration, NOT an ABSS import template"
+}

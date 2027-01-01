@@ -1,0 +1,38 @@
+# Python and temporary development artefacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Never commit accounting company data or local operator workspaces.
+*.myo
+*.myox
+*.myoxx
+*.qbb
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+inbox/
+reviews/
+snapshots/
+active.json
+.operator-lock/
+local-workspace/
+local-export/
+# Only explicitly reviewed synthetic fixtures may be added to examples/evidence.

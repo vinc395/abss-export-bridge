@@ -1,0 +1,20 @@
+{
+  "kind": "sale",
+  "document_id": "S-777",
+  "company_key": "DEMO",
+  "edition": "ABSS Accounting Connect MY (illustrative)",
+  "build": "DEMO-2.4.1",
+  "currency": "MYR",
+  "date": "2026-09-30",
+  "party_id": "ACME",
+  "lines": [
+    {
+      "description": "Service",
+      "amount": "100.00"
+    },
+    {
+      "description": "Discount",
+      "amount": "-10.00"
+    }
+  ]
+}

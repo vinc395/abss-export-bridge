@@ -1,0 +1,24 @@
+{
+  "kind": "journal",
+  "document_id": "J-77",
+  "company_key": "DEMO",
+  "edition": "ABSS Accounting Connect MY (illustrative)",
+  "build": "DEMO-2.4.1",
+  "currency": "MYR",
+  "date": "2026-09-30",
+  "party_id": "",
+  "lines": [
+    {
+      "description": "Supplies",
+      "account_id": "5100",
+      "debit": "90.00",
+      "credit": "0"
+    },
+    {
+      "description": "Cash",
+      "account_id": "1000",
+      "debit": "0",
+      "credit": "90.00"
+    }
+  ]
+}

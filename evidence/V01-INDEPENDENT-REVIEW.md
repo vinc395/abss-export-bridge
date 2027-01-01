@@ -1,0 +1,27 @@
+# Independent code review — ABSS Export Bridge 0.1
+
+**Review date:** 1 January 2027  
+**Verdict:** Pass for the documented offline, synthetic pilot. **Not approved for production imports or live ABSS access.** Reviewed separately from implementation; no application source changed by the reviewer. Tests used invented accounting records; no real company data, credentials, vendor software or LHDN connection.
+
+## Tests and observations
+
+- Independently read the report parser, reconciliation/aging, workspace, draft generator, MCP transport, CLI, configuration wizard and Windows launcher/diagnostic source.
+- Ran the complete revised suite: `python3 -B -m unittest discover -s tests -q` on Linux, CPython 3.12.16: **38 tests, all passed, no reported skips**. The suite exercised the official Python MCP SDK over stdio (initialize, enumerate five tools, call every tool and handle expected errors). Windows-specific commands were inspected, not executed.
+- A separate deterministic 600-document reference calculation using Python Decimal covered 17 customers, invoices/credits, zero/partial/full applications, leading-zero text IDs, due dates on both sides of and exactly on the cutoff, and five-record pagination. All 17 signed balances, all 138 overdue invoice identities and the total overdue amount (MYR 52,592,472.46 in this synthetic stress fixture) matched the independent reference exactly.
+- A separate subprocess test exercised the three fixed fictional `demo-file` cases. An independent CSV parser read two rows for each single reference (S-777, P-42, J-77). Sale and purchase amounts totalled MYR 90.00; journal debits and credits each totalled MYR 90.00. Review-packet SHA-256 matched actual delimited bytes. Input files were unchanged.
+- Repeating `demo-file` and `stage` for an existing ID refused without altering existing outputs. A pre-existing delimited file remained byte-for-byte unchanged. The generator refused a changed draft ID, changed template evidence, changed active report context, and a simulated real workspace even with an operator's template-verification attestation; no review or delimited output was created for those attempted demo-file operations.
+
+## Defects reproduced and corrected
+
+1. **High impact — Excel document identity.** A genuine XLSX written using XlsxWriter stored an invoice as numeric `123` displayed as `000123`. The earlier parser accepted the reconciled workbook and returned `123`, silently losing its displayed identity. Builder preserved cell typing and rejected numeric cells in non-amount fields. Independent rerun of the same workbook now rejected the numeric invoice ID explicitly; accompanying regression also checks that legitimate numeric amount cells still work. **Closed.**
+2. **Validation — UTC offsets.** Earlier timestamp parsing accepted malformed `+08:60` and `-00:60` and silently normalized them. Builder added hour/minute bounds; independent rerun refused malformed offset input, with a regression in the suite. **Closed.**
+3. **Reliability — malformed JSON handling.** Static review noted interpreter JSON decoding can raise plain ValueError for refused integer input; parser boundary previously normalized only selected exceptions. Builder reported independently fixing this case and adding regression coverage; the subsequent revised suite passed. **Remediated in reviewed release.**
+
+## Scope and residual constraints
+
+- The companion never connects to ABSS, invokes Record, sends e-Invoices, or modifies a company database. Its read tools access explicitly activated, reconciled local export snapshots, not live balances. Aging uses the snapshot cutoff, not today's date. Monetary arithmetic uses exact integer cents. Arithmetic controls establish consistency, not authenticity/completeness of independently provided source data or due-date transcription.
+- File/path restrictions, bounded parsers, immutable-by-policy snapshots and duplicate review checks are appropriate for an operator-owned local workspace. Hashes are integrity checks, not vendor signatures or protection against hostile writers with the same permissions. Workspace contents are plaintext. A local MCP client may transmit its results onward. Global ABSS deduplication, cross-workspace uniqueness and recovery of ambiguous imports have not been tested.
+- Exact-build/header checks and operator attestations apply to **review artifacts** only; the three generated TSVs are exact bundled fictional file-format rehearsals, not actual ABSS import files. There is no production import writer. UIA and ODBC scripts are diagnostic probes, not working menu automation/live read adapters.
+- Windows startup, actual ABSS report/template formats, Clearwater import, subscription-specific ODBC entitlement and LHDN workflow were **not verified**. Separate acceptance on the exact installed Malaysian edition/build is needed, using the vendor's test company: compare overdue IDs/due dates/total and signed balances against ABSS's own dated aged report; verify a redacted native header/template and the vendor-supported import flow before implementing any real import adapter. Never import the fictional demo TSVs. After every ABSS update, repeat the test-company comparisons and create a new version-bound workspace; do not presume perpetual compatibility.
+
+**Final acceptance:** no remaining release-blocking issues found for the explicitly limited offline snapshot/draft pilot. The fuller native-import and UIA/ODBC integration remains a future, gated milestone rather than a verified completed feature.

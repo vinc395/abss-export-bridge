@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "edition": "ABSS Accounting Connect MY (illustrative)",
+  "build": "DEMO-2.4.1",
+  "kind": "purchase",
+  "header_file": "purchase.header.txt",
+  "header_sha256": "ba5e7afddef6b7057d3e70f4a74904ff59cb5e3594f8d06eae4196e389e5402b",
+  "format": "tab",
+  "columns": {
+    "document_id": "Reference",
+    "date": "Date",
+    "party_id": "Party ID",
+    "description": "Memo",
+    "amount": "Line Amount"
+  },
+  "verification": "synthetic_demo",
+  "evidence": "Invented demonstration, NOT an ABSS import template"
+}
